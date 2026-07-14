@@ -4,6 +4,8 @@
  */
 package com.mycompany.practica.modelo;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Justin
@@ -16,12 +18,29 @@ public class Main {
         p.setNombre("Ecuador");
         p.setCapital("Quito");
         
-        //OBJETO DIRECCION
-        Direccion d = new Direccion();
-        d.setCalle("Argentina");
+        //OBJETO O INSTANCIA DE DIRECCION
+        Direccion d=new Direccion();
+        d.setCalle("Bolívar");
         d.setCiudad("Ibarra");
         d.setCodPostal(100104);
         d.setPais(p);
-        System.out.print(d.toString());  
+        System.out.println(d.toString());
+        
+        
+        // ESTUDIANTE
+        
+        Estudiante e=new Estudiante();
+        e.setNombre(JOptionPane.showInputDialog("Ingrese sus Nombres"));
+        e.setApellido(JOptionPane.showInputDialog("Ingrese sus Apellidos"));
+        e.setCedula(Integer.parseInt(JOptionPane.showInputDialog
+        ("Ingrese su # de Cédula")));
+        Direccion dir=new Direccion();
+        dir.setCalle(JOptionPane.showInputDialog("Ingrese su dirección"));
+        dir.setCiudad(JOptionPane.showInputDialog("Ingrese la Ciudad en la Reside"));
+        dir.setCodPostal(Integer.parseInt(JOptionPane.showInputDialog("Ingrese el código postal")));
+        dir.setPais(p);
+        e.setDireccion(dir);
+        JOptionPane.showMessageDialog(null, e.toString());
+        System.out.println(e.toString());
     }
 }
