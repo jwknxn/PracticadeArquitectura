@@ -17,63 +17,45 @@ import javax.swing.JOptionPane;
  */
 public class Main {
     public static void main(String[] args) {
-        
-        //OBJETO PAIS
-//        Pais p = new Pais();
-//        p.setCapital("Quito");
-//        p.setNombre("Ecuador");
-//     //OBJETO DIRECCION
-//        DIreccion d=new DIreccion();
-//        d.setCalle("Bolívar");
-//        d.setCiudad("Ibarra");
-//        d.setCoDpostal(100100);
-//        d.setPais(p);
-//        System.out.println(d.toString());
-
         PaisCtrl controlador = new PaisCtrl();
-        controlador.imprimirPaises();
+        boolean salir = false;
+
+        while (!salir) {
+            String[] opciones = {"Crear País", "Ver Países", "Actualizar País", "Eliminar País", "Salir"};
+            int seleccion = JOptionPane.showOptionDialog(
+                    null,
+                    "Seleccione una operación:",
+                    "CRUD PAÍSES",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    opciones,
+                    opciones[0]);
+
+            switch (seleccion) {
+                case 0 -> {
+                    Pais p = new Pais();
+                    p.setNombre(JOptionPane.showInputDialog("Ingrese el nombre del país:"));
+                    p.setCapital(JOptionPane.showInputDialog("Ingrese la capital:"));
+                    controlador.insertarPais(p);
+                }
+                case 1 -> {
+                    java.util.ArrayList<String[]> lista = controlador.obtenerPaises();
+                    StringBuilder sb = new StringBuilder("---- Países registrados ----\n");
+                    for (String[] pais : lista) {
+                        sb.append("ID: ").append(pais[0])
+                          .append(" , Nombre: ").append(pais[1])
+                          .append(" , Capital: ").append(pais[2])
+                          .append("\n");
+                    }
+                    JOptionPane.showMessageDialog(null, sb.toString());
+                }
+                case 2 ->
+                        controlador.actualizarPais();
+                case 3 ->
+                        controlador.eliminarPais();
+                default -> salir = true;
+            }
+        }
     }
-//
-//        //ESTUDIANTES
-//        Estudiante e = new Estudiante();
-//        e.setNombre(JOptionPane.showInputDialog("Ingrese su nombre"));
-//        e.setApellido(JOptionPane.showInputDialog("Ingrese su apellido"));
-//        int cedula = 0;
-//        boolean cedulaValida = false;
-//        while (!cedulaValida) {
-//          try { String inputCedula = JOptionPane.showInputDialog("Ingrese su cedula");
-//           if (inputCedula == null) {
-//           break;}
-//                cedula = Integer.parseInt(inputCedula);
-//                if (e.validarCedulaEcuatoriana(inputCedula)) {
-//                    cedulaValida = true;}
-//                else {JOptionPane.showMessageDialog(null, "Cedula Invalida");}
-//    }
-//          catch (NumberFormatException error) {JOptionPane.showMessageDialog(null, "Solo se permiten numeros ");
-//            }
-//        }
-//        e.setCedula(cedula);
-//        DIreccion dir = new DIreccion();
-//        dir.setCalle(JOptionPane.showInputDialog("Ingrese su direccion"));
-//        dir.setCiudad(JOptionPane.showInputDialog("Ingrese la ciudad en la que vive"));
-//
-//        try {
-//            dir.setCoDpostal(Integer.parseInt(JOptionPane.showInputDialog("Ingrese su codigo postal")));
-//        } catch (NumberFormatException error) { JOptionPane.showMessageDialog(null, "Solo se permiten números.");
-//            dir.setCoDpostal(0);
-//        }
-//
-//        dir.setPais(p);
-//        e.setDireccion(dir);
-//        JOptionPane.showMessageDialog(null, e.toString());
-//        System.out.println(e.toString());
-        // ConexionBDD prueba = new ConexionBDD();
-        // prueba.conectar ();
-//
-//        Pais p = new Pais();
-//        p.setCapital(JOptionPane.showInputDialog("Ingrese el capital del pais"));
-//        p.setNombre(JOptionPane.showInputDialog("Ingrese el nombbre de la capital"));
-//
-//      PaisControlador pa1=new PaisControlador();
-//        pa1.insertarPais(p);
 }
