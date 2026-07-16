@@ -18,29 +18,42 @@ public class Main {
         p.setNombre("Ecuador");
         p.setCapital("Quito");
         
-        //OBJETO O INSTANCIA DE DIRECCION
-        Direccion d=new Direccion();
-        d.setCalle("Bolívar");
-        d.setCiudad("Ibarra");
-        d.setCodPostal(100104);
-        d.setPais(p);
-        System.out.println(d.toString());
-        
-        
-        // ESTUDIANTE
-        
+        //OBJETO ESTUDIANTE
         Estudiante e=new Estudiante();
-        e.setNombre(JOptionPane.showInputDialog("Ingrese sus Nombres"));
-        e.setApellido(JOptionPane.showInputDialog("Ingrese sus Apellidos"));
-        e.setCedula(Integer.parseInt(JOptionPane.showInputDialog
-        ("Ingrese su # de Cédula")));
-        Direccion dir=new Direccion();
-        dir.setCalle(JOptionPane.showInputDialog("Ingrese su dirección"));
-        dir.setCiudad(JOptionPane.showInputDialog("Ingrese la Ciudad en la Reside"));
-        dir.setCodPostal(Integer.parseInt(JOptionPane.showInputDialog("Ingrese el código postal")));
+        e.setNombre(JOptionPane.showInputDialog("Ingrese su nombre: "));
+        e.setApellido(JOptionPane.showInputDialog("Ingrese su apellido: "));
+        //pedir cedula hasta q sea correcta
+        boolean cedulaValida = false;
+        while (!cedulaValida) {
+            String cedula = JOptionPane.showInputDialog("Ingrese su cedula: ");
+            try {
+                e.setCedula(cedula);
+                cedulaValida = true;
+            } catch (CedException ex) {
+                JOptionPane.showMessageDialog(null, ex.getMessage(), "Cedula Invalida", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        
+        //OBJETO DIRRECCION
+        Direccion dir = new Direccion();
+        dir.setCalle(JOptionPane.showInputDialog("Ingrese su calle: "));
+        dir.setCiudad(JOptionPane.showInputDialog("Ingrese su ciudad: "));
+        
+        //pedir codigo postal hasta q sea un numero valido
+        boolean codPostalValido = false;
+        while (!codPostalValido) {
+            String codPostalStr = JOptionPane.showInputDialog("Ingrese su codigo postal: ");
+            try {
+                dir.setCodPostal(Integer.parseInt(codPostalStr));
+                codPostalValido = true;
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null, "El codigo postal debe ser un numero", "Codigo Postal Invalido", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+        
         dir.setPais(p);
         e.setDireccion(dir);
-        JOptionPane.showMessageDialog(null, e.toString());
         System.out.println(e.toString());
+        JOptionPane.showMessageDialog(null, e.toString()); 
     }
 }
