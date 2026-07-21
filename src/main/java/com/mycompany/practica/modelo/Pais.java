@@ -9,10 +9,25 @@ package com.mycompany.practica.modelo;
  * @author Justin
  */
 public class Pais {
+    private int idPais;
     private String nombre;
     private String capital;
 
     public Pais() {
+    }
+
+    public Pais(int idPais, String nombre, String capital) {
+        this.idPais = idPais;
+        this.nombre = nombre;
+        this.capital = capital;
+    }
+
+    public int getIdPais() {
+        return idPais;
+    }
+
+    public void setIdPais(int idPais) {
+        this.idPais = idPais;
     }
 
     public String getNombre() {
@@ -33,6 +48,6 @@ public class Pais {
 
     @Override
     public String toString() {
-        return "---Pais---{" + "nombre=" + nombre + ", capital=" + capital + '}';
+        return nombre;
     }
 }

@@ -9,19 +9,31 @@ package com.mycompany.practica.modelo;
  * @author Justin
  */
 public class Direccion {
+    private int idDireccion;
     private String calle;
     private String ciudad;
-    private int coDpostal;
+    private String coDpostal;
     private Pais pais;
 
     public Direccion() {
     }
 
-    public Direccion(String calle, String ciudad, int coDpostal, Pais pais) {
+    public Direccion(int idDireccion, String calle, String ciudad,
+            String coDpostal, Pais pais) {
+
+        this.idDireccion = idDireccion;
         this.calle = calle;
         this.ciudad = ciudad;
         this.coDpostal = coDpostal;
         this.pais = pais;
+    }
+
+    public int getIdDireccion() {
+        return idDireccion;
+    }
+
+    public void setIdDireccion(int idDireccion) {
+        this.idDireccion = idDireccion;
     }
 
     public String getCalle() {
@@ -40,11 +52,11 @@ public class Direccion {
         this.ciudad = ciudad;
     }
 
-    public int getCoDpostal() {
+    public String getCoDpostal() {
         return coDpostal;
     }
 
-    public void setCoDpostal(int coDpostal) {
+    public void setCoDpostal(String coDpostal) {
         this.coDpostal = coDpostal;
     }
 
@@ -58,9 +70,6 @@ public class Direccion {
 
     @Override
     public String toString() {
-        return "Calle:" + calle + "\n"
-                + "Ciudad:" + ciudad + "\n"
-                + "Código Postal:" + coDpostal + "\n"
-                + "País:" + pais.getNombre();
+        return calle;
     }
 }

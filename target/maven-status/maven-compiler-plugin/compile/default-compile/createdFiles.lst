@@ -2,6 +2,7 @@ com\mycompany\practica\modelo\Direccion.class
 controlador\ConexionBDD.class
 controlador\PaisCtrl.class
 com\mycompany\practica\modelo\CedException.class
+controlador\DireccionCtrl.class
 com\mycompany\practica\modelo\Humano.class
 com\mycompany\practica\modelo\Pais.class
 com\mycompany\practica\modelo\Persona.class
